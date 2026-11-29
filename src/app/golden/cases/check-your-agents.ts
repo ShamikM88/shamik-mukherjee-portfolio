@@ -59,7 +59,7 @@ const stages: Stage[] = [
     key: "outcome",
     label: "Outcome",
     headline: "Released as open source, with the failed runs kept in the count.",
-    figure: { value: "57 of 96", label: "graded compatibility runs passed at v0.2.0. The 39 that failed are still counted." },
+    figure: { value: "57 of 96", label: "graded runs recorded in the v0.2.0 compatibility guide passed. The 39 that failed are still counted." },
     points: [
       "Public and MIT-licensed since 29 November 2026, with release v0.2.0.",
       "A repeat timed run posted a valid first claim 27 seconds after the prompt.",
@@ -189,11 +189,15 @@ export const checkYourAgents: CaseFile = {
       eyebrow: "Who it's for",
       heading: "People running several agents they don't watch",
       paragraphs: [
-        "The target user runs more than one AI agent on a repository and doesn't watch each one work. A solo builder mostly needs to trust the reports. A small team also needs to know who holds which task and who decides on review findings.",
+        "The target user runs more than one AI agent on a repository and doesn't watch each one work. A solo builder needs to check agent reports without watching every step. A small team also needs to know who holds which task and who decides on review findings.",
         "It is deliberately small. It is not a hosted product or a paid tier, it doesn't dispatch or merge work on its own, and it doesn't prove which agent posted an entry or make the record tamper-proof. Larger teams need identity and access controls the kit doesn't offer.",
+        "The problem isn't only mine. One developer who audited 101 \"tests pass\" claims from their own AI agents found 35 of them untrue when made, though that was one person over two weeks.",
         "What isn't proven yet: the problem has support, from public sources and from OpenCAM. Whether people will adopt a text-based protocol and use it consistently enough to improve their work is untested. No outside users had tried it as of the v0.2.0 release, so outside use after launch will shape the version after 0.2.",
       ],
-      links: [{ label: "Read the product requirements, with the evidence and the non-goals", href: `${REPO}/blob/v0.2.0/docs/prd.md` }],
+      links: [
+        { label: "Read the product requirements, with the evidence and the non-goals", href: `${REPO}/blob/v0.2.0/docs/prd.md` },
+        { label: "Read the audit of 101 \"tests pass\" claims", href: "https://dev.to/vinzenz_eiberger/i-checked-101-tests-pass-claims-from-my-ai-coding-agents-35-werent-true-h6n" },
+      ],
     },
     {
       kind: "cards",
@@ -203,7 +207,7 @@ export const checkYourAgents: CaseFile = {
         "Two free tools already cover parts of this. MAC is a Python package that keeps a shared task database. Multi-Agent Ledger is a plain-text file with a small checker. As of 9 November 2026, neither marked each claim as reported, evidenced or checked, or recorded a person's decision as an entry. That gap is where this sits.",
       cards: [
         { title: "A GitHub issue as the ledger", body: "Comments give natural entry boundaries, history and links to commits, with no new service to run." },
-        { title: "Plain text, not a package", body: "Any agent that can read and write text can follow it, including one without a shell. The workflow doesn't depend on any one skill or tool." },
+        { title: "Plain text, not a package", body: "Any agent that can read and write text can follow it, including one without a shell. An agent that can't reach the ledger hands its entries back as text for a person to post. The workflow doesn't depend on any one skill or tool." },
         { title: "Stated limits, not heavy guarantees", body: "No identity checks and no tamper-proofing, said up front. That keeps the core light, and is why it is aimed at solo builders and small teams." },
       ],
     },
@@ -250,12 +254,29 @@ export const checkYourAgents: CaseFile = {
     chain: ["claim", "evidence", "check", "decision"],
     tiles: [
       { value: "v0.2.0", label: "released 29 November 2026, under protocol 0.2" },
-      { value: "57 of 96", label: "graded runs passed at v0.2.0, with every failure counted" },
+      { value: "57 of 96", label: "graded runs recorded in the v0.2.0 compatibility guide passed, with every failure counted" },
       { value: "27 s", label: "to a fresh agent's first valid claim, in one timed run" },
       { value: "MIT", label: "licensed, so anyone can take what's useful" },
     ],
   },
   beforeArtefacts: [
+    {
+      kind: "prose",
+      eyebrow: "The next test",
+      heading: "Adoption, not another feature",
+      paragraphs: [
+        "The aim is to share a practice that has worked for me, free to use, and to learn from outside use whether it helps other people. No hosted product or paid tier is planned.",
+        "So the next test is adoption. The plan is to invite outside builders to try it on real tasks. Five measures are defined, with targets set once there is a baseline from real use.",
+      ],
+      callouts: [
+        "The share of claims in OUTCOMEs that are evidenced or checked",
+        "Collisions caught before work starts",
+        "Review findings merged without losing their source",
+        "Time to reconcile several agents' work on one task",
+        "Users who come back for a second task",
+      ],
+      links: [{ label: "The release plan and success measures, in the product requirements", href: `${REPO}/blob/v0.2.0/docs/prd.md#release-plan-and-success-measures` }],
+    },
     {
       kind: "prose",
       eyebrow: "What's next",
@@ -296,7 +317,8 @@ export const checkYourAgents: CaseFile = {
     { label: "Product requirements", href: `${REPO}/blob/v0.2.0/docs/prd.md`, note: "who it is for, the evidence, the non-goals and the product decisions, at v0.2.0" },
     { label: "Protocol 0.2", href: `${REPO}/blob/v0.2.0/docs/protocol.md`, note: "the rules, at the v0.2.0 tag" },
     { label: "Comparison with MAC and Multi-Agent Ledger", href: `${REPO}/blob/v0.2.0/docs/comparison.md`, note: "researched and checked on 9 November 2026, every cell dated and sourced" },
-    { label: "The withdrawn test report", href: "https://github.com/ShamikM88/open-cam-framework/issues/245#issuecomment-6310390653", note: "the correction on OpenCAM's ledger, 21 October 2026" },
+    { label: "The original 60-test report", href: "https://github.com/ShamikM88/open-cam-framework/issues/245#issuecomment-6310023035", note: "marked CONFIRMED on OpenCAM's ledger, 21 October 2026, 06:55 UTC" },
+    { label: "The withdrawn test report", href: "https://github.com/ShamikM88/open-cam-framework/issues/245#issuecomment-6310390653", note: "the correction, 21 October 2026, 07:19 UTC" },
     { label: "Compatibility guide at v0.2.0", href: `${REPO}/blob/v0.2.0/docs/compatibility.md`, note: "96 graded runs, with the evidence for each" },
     { label: "Agent ledger (issue #83)", href: `${REPO}/issues/83`, note: "this repo's own ledger under protocol 0.2. Issue #1 holds the first one." },
     { label: "Timed first run (issue #10)", href: `${REPO}/issues/10`, note: "every timed run, including the ones that failed" },
