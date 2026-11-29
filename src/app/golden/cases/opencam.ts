@@ -342,6 +342,6 @@ export const opencam: CaseFile = {
   ],
   neighbours: {
     prev: { slug: "wallet", label: "Wallet Provisioning" },
-    next: { slug: "job-search", label: "AI Job Search" },
+    next: { slug: "check-your-agents", label: "Check Your Agents" },
   },
 };

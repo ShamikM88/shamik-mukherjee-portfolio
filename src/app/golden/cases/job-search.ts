@@ -117,7 +117,7 @@ const technical: TechnicalPanel[] = [
 
 export const jobSearch: CaseFile = {
   slug: "job-search",
-  index: 4,
+  index: 5,
   group: "lab",
   name: src.title,
   short: "ai-job-search",
@@ -212,7 +212,7 @@ export const jobSearch: CaseFile = {
     { label: "MadsLorentzen/ai-job-search: the upstream base", href: src.baseRepoUrl, note: "the framework this extends" },
   ],
   neighbours: {
-    prev: { slug: "opencam", label: "OpenCAM" },
+    prev: { slug: "check-your-agents", label: "Check Your Agents" },
     next: { slug: "chrome", label: "Chrome Virtual Card Autofill" },
   },
 };

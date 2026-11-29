@@ -6,6 +6,7 @@ import { CaseStudyToc } from "@/components/case-study-toc";
 import { ProcessRail } from "./process-rail";
 import { ProofBand, TechnicalBand } from "./technical";
 import type { CaseFile, Card, ScopeItem, Section } from "./types";
+import { GOLDEN_CASES } from "./cases";
 
 // Light-world tokens, shared with the evidence home. Dark is used only by the technical and
 // proof bands. Eyebrows are uppercase + brand-600 so the CaseStudyToc section navigator finds them.
@@ -256,7 +257,7 @@ export function GoldenCase({ c, hero }: { c: CaseFile; hero?: ReactNode }) {
           <div className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
             <Link href="/" className="hover:text-ink-900">Evidence</Link>
             <span aria-hidden>/</span>
-            <span>{String(c.index).padStart(2, "0")} of 04</span>
+            <span>{String(c.index).padStart(2, "0")} of {String(GOLDEN_CASES.length).padStart(2, "0")}</span>
           </div>
 
           <p className="mt-8 font-mono text-xs tracking-wider text-brand-600">{c.category}</p>
