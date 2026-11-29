@@ -29,11 +29,11 @@ const stages: Stage[] = [
   {
     key: "observed",
     label: "Observed",
-    headline: "The first timed run failed: neither fresh agent posted a claim that passed the checks.",
-    figure: { value: "0 of 2", label: "fresh agents posting a valid first claim, first timed run (16 November)" },
+    headline: "On OpenCAM, an agent withdrew its own report of 60 passing tests because it couldn't substantiate the run.",
+    figure: { value: "60 tests", label: "reported as passing, then withdrawn by the agent that reported them (21 October 2026)" },
     points: [
-      "Each agent was given only the paste-in block, a test ledger and a small task.",
-      "The block was revised. On 28 November a repeat run failed again, and one more, after a one-word fix, passed.",
+      "ChatGPT marked the run CONFIRMED. It had run in a scratch folder against a stub, because it had no copy of the repo, and it left no record a reader could open.",
+      "Within half an hour it withdrew the claim, saying it couldn't substantiate the run. The label said verified, but nothing behind it could be checked.",
     ],
   },
   {
@@ -48,11 +48,11 @@ const stages: Stage[] = [
   {
     key: "execution",
     label: "Execution",
-    headline: "Built under its own ledger, with every merge held for my approval.",
-    figure: { value: "2 ledgers", label: "issue #1 while the protocol was built, then #83 under protocol 0.2" },
+    headline: "Built under its own ledger, and tested on fresh agents until a first claim passed.",
+    figure: { value: "0 of 2", label: "fresh agents posting a valid first claim in the first timed run (16 November)" },
     points: [
-      "The repo's rules require an independent review of every PR before merge. Independence is judged by model family, not by product.",
-      "The rules also require my explicit approval for each merge, given separately from signing off the plan.",
+      "The repo kept its own ledger: issue #1 while the protocol was built, then #83 under protocol 0.2. Its rules require an independent review of every PR and my explicit approval for each merge.",
+      "The paste-in block was revised after the failed run. On 28 November a repeat run failed again, and one more, after a one-word fix, passed.",
     ],
   },
   {
@@ -93,7 +93,7 @@ const decisions: Decision[] = [
     why: "The guide should claim only what a graded run backs.",
     result: "At v0.2.0 it records 96 graded runs: 57 passed and 39 failed. A tool and level with no graded run reads \"not tested\".",
     fullAccount:
-      "Each graded run is recorded in a results file with its evidence. The compatibility page is generated from those files, and CI fails if the committed page and the generated one differ, so it can't be edited by hand to look better. Each tool is tested against four levels: following pasted instructions, loading a skill, reading the repository, and posting to the GitHub ledger. Most cells are \"mixed\", and the page says so.",
+      "Each graded run is recorded in a results file with its evidence. The compatibility page is generated from those files, and CI fails if the committed page and the generated one differ, so it can't be edited by hand to look better. Each tool is tested against four levels: following pasted instructions, loading a skill, reading the repository, and posting to the GitHub ledger. Most cells are \"mixed\", and the page says so. Some passes come from an earlier skill revision or a partial re-run of one case, and the notes on the page say which.",
   },
   {
     title: "Independence judged by model family",
@@ -147,8 +147,8 @@ export const checkYourAgents: CaseFile = {
     status: "v0.2.0 released. Two more skills merged as drafts for 0.3.",
   },
   receipts: [
-    { value: "v0.2.0", label: "first public release, 29 November 2026, MIT-licensed" },
-    { value: "96", label: "graded compatibility runs at v0.2.0, with the 39 failures kept in the count" },
+    { value: "v0.2.0", label: "first public release, 29 November 2026: the 0.1 kit under protocol 0.2, MIT-licensed" },
+    { value: "96", label: "graded compatibility runs at v0.2.0, with the 39 failures kept in the count", note: "some passes come from an earlier skill revision or a partial re-run" },
     { value: "27 s", label: "from prompt to a fresh agent's first valid claim, in a timed run", note: "one run, by a Claude Code session, so lower independence" },
   ],
   ownership: {
@@ -158,7 +158,8 @@ export const checkYourAgents: CaseFile = {
     outOfScope: [
       "Enforcement: nothing proves who posted an entry, and the protocol says so",
       "Tamper-proofing: the ledger is append-oriented, not tamper-proof",
-      "A hosted service: it is plain text on GitHub issues",
+      "A hosted service or paid tier: it is plain text on GitHub issues",
+      "Orchestration: it doesn't dispatch or merge work on its own",
     ],
   },
   stages,
@@ -174,13 +175,36 @@ export const checkYourAgents: CaseFile = {
       eyebrow: "Where it started",
       heading: "From one project's rules to a protocol anyone can use",
       paragraphs: [
-        "This began on OpenCAM, where I ran three AI tools on one repo and needed to tell who had done what. The rules that grew up there, a CLAIM, STATUS and OUTCOME from each agent and a marker for verified claims, are told in the OpenCAM case study.",
+        "This began on OpenCAM, where I ran several AI tools on one repo and needed to tell who had done what. The rules that grew up there, a CLAIM, STATUS and OUTCOME from each agent and a marker for verified claims, are told in the OpenCAM case study.",
         "Those rules turned out to be useful beyond OpenCAM, so I pulled them into their own open-source project. Check Your Agents is the general version: a written protocol, a kit to use it, and a check suite that tests it, so the rules no longer depend on one repo or one set of tools.",
         "I'm sharing it because it's what has worked for me, and it might save someone else the trial and error. It's MIT-licensed, so take whatever's useful.",
       ],
       links: [
         { label: "Read how it began, in the OpenCAM case study", href: "/case/opencam/" },
         { label: "Open the Check Your Agents repository", href: REPO },
+      ],
+    },
+    {
+      kind: "prose",
+      eyebrow: "Who it's for",
+      heading: "People running several agents they don't watch",
+      paragraphs: [
+        "The target user runs more than one AI agent on a repository and doesn't watch each one work. A solo builder mostly needs to trust the reports. A small team also needs to know who holds which task and who decides on review findings.",
+        "It is deliberately small. It is not a hosted product or a paid tier, it doesn't dispatch or merge work on its own, and it doesn't prove which agent posted an entry or make the record tamper-proof. Larger teams need identity and access controls the kit doesn't offer.",
+        "What isn't proven yet: the problem has support, from public sources and from OpenCAM. Whether people will adopt a text-based protocol and use it consistently enough to improve their work is untested. No outside users had tried it as of the v0.2.0 release, so outside use after launch will shape the version after 0.2.",
+      ],
+      links: [{ label: "Read the product requirements, with the evidence and the non-goals", href: `${REPO}/blob/v0.2.0/docs/prd.md` }],
+    },
+    {
+      kind: "cards",
+      eyebrow: "Why a protocol",
+      heading: "A protocol, not another agent platform",
+      intro:
+        "Two free tools already cover parts of this. MAC is a Python package that keeps a shared task database. Multi-Agent Ledger is a plain-text file with a small checker. As of 9 November 2026, neither marked each claim as reported, evidenced or checked, or recorded a person's decision as an entry. That gap is where this sits.",
+      cards: [
+        { title: "A GitHub issue as the ledger", body: "Comments give natural entry boundaries, history and links to commits, with no new service to run." },
+        { title: "Plain text, not a package", body: "Any agent that can read and write text can follow it, including one without a shell. The workflow doesn't depend on any one skill or tool." },
+        { title: "Stated limits, not heavy guarantees", body: "No identity checks and no tamper-proofing, said up front. That keeps the core light, and is why it is aimed at solo builders and small teams." },
       ],
     },
     {
@@ -215,10 +239,11 @@ export const checkYourAgents: CaseFile = {
   impact: {
     heading: "Where it stands",
     bullets: [
-      "Public and MIT-licensed since 29 November 2026, with release v0.2.0 under protocol 0.2.",
-      "The compatibility guide at v0.2.0 records 96 graded runs: 57 passed and 39 failed. Most results are mixed, and the guide says so.",
+      "Public and MIT-licensed since 29 November 2026. Release v0.2.0 is the 0.1 kit under protocol 0.2.",
+      "The compatibility guide at v0.2.0 records 96 graded runs: 57 passed and 39 failed. Most results are mixed, and some passes come from an earlier skill revision or a partial re-run. The guide says which.",
       "A fresh agent session posted a valid first claim 27 seconds after the prompt, against a target of 15 minutes. That run was a Claude Code session, so it counts as lower independence.",
       "The repo was built under its own ledger, so its history is a working example of the protocol.",
+      "Not yet shown: whether people outside the project will adopt it. No outside users had tried it as of the v0.2.0 release.",
     ],
   },
   proof: {
@@ -245,9 +270,33 @@ export const checkYourAgents: CaseFile = {
       ],
     },
   ],
+  artefacts: {
+    heading: "From the repository",
+    items: [
+      {
+        src: "/build-shots/cya-reference-ledger-outcome.png",
+        alt: "An OUTCOME entry from the synthetic reference ledger, with two assertions: one evidenced with a CI run, one only reported.",
+        caption: "An OUTCOME entry from the reference ledger. Every task, commit and actor in it is made up.",
+        why: "It shows the idea in one entry: each claim carries its own level, so a reported one can't hide behind an evidenced one.",
+        sourceUrl: `${REPO}/blob/v0.2.0/docs/reference-ledger.md`,
+        sourceLabel: "reference ledger at v0.2.0",
+      },
+      {
+        src: "/build-shots/cya-compatibility-v020.png",
+        alt: "The compatibility table at v0.2.0: each tool and model against four levels, with passed, mixed, failed and not tested results.",
+        caption: "Results by tool and level, from the compatibility guide at v0.2.0.",
+        why: "Failures and untested levels are shown, not left out. A level reads passed only when every graded run at it passed.",
+        sourceUrl: `${REPO}/blob/v0.2.0/docs/compatibility.md`,
+        sourceLabel: "compatibility guide at v0.2.0",
+      },
+    ],
+  },
   sources: [
     { label: "Check Your Agents repository", href: REPO, note: "the protocol, the kit, the check suite and every merged PR" },
+    { label: "Product requirements", href: `${REPO}/blob/v0.2.0/docs/prd.md`, note: "who it is for, the evidence, the non-goals and the product decisions, at v0.2.0" },
     { label: "Protocol 0.2", href: `${REPO}/blob/v0.2.0/docs/protocol.md`, note: "the rules, at the v0.2.0 tag" },
+    { label: "Comparison with MAC and Multi-Agent Ledger", href: `${REPO}/blob/v0.2.0/docs/comparison.md`, note: "researched and checked on 9 November 2026, every cell dated and sourced" },
+    { label: "The withdrawn test report", href: "https://github.com/ShamikM88/open-cam-framework/issues/245#issuecomment-6310390653", note: "the correction on OpenCAM's ledger, 21 October 2026" },
     { label: "Compatibility guide at v0.2.0", href: `${REPO}/blob/v0.2.0/docs/compatibility.md`, note: "96 graded runs, with the evidence for each" },
     { label: "Agent ledger (issue #83)", href: `${REPO}/issues/83`, note: "this repo's own ledger under protocol 0.2. Issue #1 holds the first one." },
     { label: "Timed first run (issue #10)", href: `${REPO}/issues/10`, note: "every timed run, including the ones that failed" },
