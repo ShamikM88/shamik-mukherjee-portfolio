@@ -86,6 +86,9 @@ export default function EvidenceHome() {
   // a link strip so it doesn't read as a peer of the production payments work above it.
   const flagship = solo.find((c) => c.slug === "opencam");
   const alsoBuilt = solo.find((c) => c.slug === "job-search");
+  // Check Your Agents is the protocol and kit pulled out of OpenCAM's agent rules, so it sits
+  // directly under OpenCAM as a second full card.
+  const spinOff = solo.find((c) => c.slug === "check-your-agents");
 
   return (
     <div className="min-h-screen bg-ice-100 text-ink-900">
@@ -175,6 +178,11 @@ export default function EvidenceHome() {
             {flagship && (
               <div className="mt-4">
                 <ShipCard c={flagship} index={atWork.length} />
+              </div>
+            )}
+            {spinOff && (
+              <div className="mt-4">
+                <ShipCard c={spinOff} index={atWork.length + (flagship ? 1 : 0)} />
               </div>
             )}
             {alsoBuilt && (
