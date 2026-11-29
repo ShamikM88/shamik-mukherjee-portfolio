@@ -144,7 +144,7 @@ export const checkYourAgents: CaseFile = {
   meta: {
     role: "Maintainer: product direction, the protocol and every merge decision. Implementation directed through Claude Code, with an independent review required on every PR.",
     timeline: "Nov 2026 · public since 29 Nov",
-    status: "v0.2.0 released. Two more skills in draft for 0.3.",
+    status: "v0.2.0 released. Two more skills merged as drafts for 0.3.",
   },
   receipts: [
     { value: "v0.2.0", label: "first public release, 29 November 2026, MIT-licensed" },
@@ -234,14 +234,14 @@ export const checkYourAgents: CaseFile = {
     {
       kind: "prose",
       eyebrow: "What's next",
-      heading: "Two more skills, drafted for 0.3",
+      heading: "Two more skills, merged as drafts for 0.3",
       paragraphs: [
-        "Two companion skills are in draft for 0.3, as of 29 November 2026. agent-prompt builds a self-contained prompt for another agent from the live state of the repo. decision-brief turns open choices into a plain-English brief, with options, the cost of each and one recommendation, and leaves the decision to a person.",
+        "Two companion skills were merged into the repo on 29 November 2026, as drafts for 0.3. They are not in a release yet. agent-prompt builds a self-contained prompt for another agent from the live state of the repo. decision-brief turns open choices into a plain-English brief, with options, the cost of each and one recommendation, and leaves the decision to a person.",
         "Both will be tested and refined before they ship.",
       ],
       links: [
-        { label: "agent-prompt draft (PR #98)", href: `${REPO}/pull/98` },
-        { label: "decision-brief draft (PR #99)", href: `${REPO}/pull/99` },
+        { label: "The agent-prompt skill (merged in PR #98)", href: `${REPO}/blob/main/docs/skills/agent-prompt.md` },
+        { label: "The decision-brief skill (merged in PR #99)", href: `${REPO}/blob/main/docs/skills/decision-brief.md` },
       ],
     },
   ],
